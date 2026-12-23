@@ -1,0 +1,30 @@
+# ===== Fraud Detection Project — files Git should IGNORE =====
+
+# The Python pocket (virtual environment) — big, machine-specific
+spark-env/
+venv/
+.venv/
+
+# The dataset — far too big for GitHub (link to Kaggle in the README instead)
+Paysim.csv
+*.csv
+
+# The trained model folder — a generated output, not source code
+fraud_model/
+
+# Python junk
+__pycache__/
+*.pyc
+*.pyo
+
+# Spark / Hadoop junk
+spark-warehouse/
+metastore_db/
+*.log
+derby.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+desktop.ini

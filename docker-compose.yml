@@ -1,0 +1,48 @@
+# ============================================================
+#  Fraud Detection Project — local services
+#
+#  This starts the two things your project needs:
+#    1. Kafka     -> the pipe that carries transactions
+#    2. Postgres  -> the database that stores flagged frauds
+#
+#  You do NOT install either by hand. Docker downloads and
+#  runs them for you when you start this file.
+# ============================================================
+
+services:
+
+  # ---------- Kafka (the transaction pipe) ----------
+  kafka:
+    image: apache/kafka:4.2.0
+    container_name: kafka
+    ports:
+      - "9092:9092"          # your scripts reach Kafka at localhost:9092
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+  # ---------- Postgres (the results database) ----------
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    ports:
+      - "5432:5432"          # your scripts reach the database at localhost:5432
+    environment:
+      POSTGRES_USER: fraud
+      POSTGRES_PASSWORD: fraud
+      POSTGRES_DB: frauddb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data   # keeps your saved data between restarts
+
+# Named storage so your database survives restarts
+volumes:
+  postgres_data:
