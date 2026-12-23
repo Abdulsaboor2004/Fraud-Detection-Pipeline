@@ -102,7 +102,8 @@ This trains on a sample by default (`SAMPLE_FRACTION` in the script; set to `1.0
 
 ## Roadmap
 
-- [x] Phase 1 || model training and evaluation
+- [x] Phase 1 || model training and evaluation is done 
+WORKING ON this:
 - [ ] Phase 2 || live Kafka → Spark Streaming → Postgres scoring
 - [ ] Dashboard for live fraud monitoring
 - [ ] Throughput / latency benchmarking (single-core vs multi-core)
